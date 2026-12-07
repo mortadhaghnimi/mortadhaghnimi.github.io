@@ -39,6 +39,26 @@
   <link rel="stylesheet" href="css/cptk-case.css?v=2">
   <link rel="stylesheet" href="css/systems-portfolio.css?v=5">
   <link rel="stylesheet" href="css/career-polish.css?v=2">
+  <style id="journey-styles">
+    #journey{padding:clamp(64px,9vw,110px) 0;background:var(--bg,#fafbf9);border-top:1px solid var(--line,#dfe7e2)}
+    #journey .journey-head{max-width:680px;margin:0 auto 32px;text-align:center}
+    #journey h2{font-size:clamp(34px,4.4vw,54px);margin:0 0 14px;color:var(--ink,#16251f)}
+    #journey .journey-head>p:last-child{font-size:16px;line-height:1.65;margin:0}
+    #journey .journey-film{max-width:800px;margin:0 auto}
+    #journey .journey-player{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#142520;box-shadow:0 18px 50px #14252020;border:1px solid var(--line,#dfe7e2)}
+    #journey .journey-trigger{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border:0;background:radial-gradient(ellipse at 55% 18%,#2a4b40,#142520 72%);color:#fff;cursor:pointer;font:inherit;padding:20px;text-align:center}
+    #journey .journey-trigger[hidden]{display:none}
+    #journey .journey-trigger svg{width:66px;height:66px;transition:transform .2s}
+    #journey .journey-trigger:hover svg{transform:scale(1.08)}
+    #journey .journey-trigger:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+    #journey .journey-trigger strong{font-size:clamp(22px,3.2vw,34px);letter-spacing:-.035em}
+    #journey .journey-trigger span{color:#d5e5dd;font-size:13px}
+    #journey iframe{display:block;width:100%;height:100%;border:0}
+    #journey .journey-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:15px 0 0;color:var(--muted,#596960);font-size:12px}
+    #journey .journey-caption a{color:var(--green,#087d5c);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:600px){#journey .journey-player{border-radius:14px}#journey .journey-trigger svg{width:48px;height:48px}#journey .journey-caption{justify-content:center;text-align:center}}
+    @media(prefers-reduced-motion:reduce){#journey .journey-trigger svg{transition:none}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -353,6 +373,29 @@ validation = [<span class="code-string">"Temporal splits"</span>, <span class="c
     
     
 
+    <section id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="journey-head">
+          <p class="section-label">Beyond the resume</p>
+          <h2 id="journey-title">My Journey.</h2>
+          <p>From Tunisia to the United States — a journey driven by curiosity, ambition, and artificial intelligence.</p>
+        </header>
+        <figure class="journey-film">
+          <div class="journey-player" id="journey-player">
+            <button class="journey-trigger" id="journey-load" type="button" aria-label="Load Dear Future Me video">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/><path d="M26 20.5 45 32 26 43.5Z" fill="currentColor"/></svg>
+              <strong>Dear Future Me</strong>
+              <span>Watch my story</span>
+            </button>
+          </div>
+          <figcaption class="journey-caption">
+            <span>Special thanks to GVTV for their production support.</span>
+            <a href="https://drive.google.com/file/d/1HSb2o-goujG5kIZJjB3-XVe3Cg3Mxznt/view" target="_blank" rel="noopener noreferrer">Open video in Google Drive ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
 <section class="portfolio-play game-page-v4" id="play" data-embedded-games aria-labelledby="play-title">
       <span id="challenge" class="challenge-anchor" aria-hidden="true"></span>
       <div class="wrap portfolio-play-inner">
@@ -394,5 +437,23 @@ validation = [<span class="code-string">"Temporal splits"</span>, <span class="c
   <script src="js/main.js?v=6"></script>
   <script src="js/connect-four.js?v=2"></script>
   <script src="js/career-fair.js?v=5"></script>
+  <script>
+    (function () {
+      var button = document.getElementById('journey-load');
+      var player = document.getElementById('journey-player');
+      if (!button || !player) return;
+      button.addEventListener('click', function () {
+        if (player.querySelector('iframe')) return;
+        var frame = document.createElement('iframe');
+        frame.title = 'Dear Future Me — Mortadha Ghnimi';
+        frame.src = 'https://drive.google.com/file/d/1HSb2o-goujG5kIZJjB3-XVe3Cg3Mxznt/preview';
+        frame.setAttribute('allow', 'fullscreen; encrypted-media');
+        frame.setAttribute('allowfullscreen', '');
+        player.appendChild(frame);
+        button.hidden = true;
+        frame.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
